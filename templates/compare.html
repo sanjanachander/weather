@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compare Cities</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="dashboard-bg">
+
+<div class="navbar glass">
+  <h2>🌍 Compare Cities</h2>
+  <a href="/dashboard" class="logout">Back</a>
+</div>
+
+<div class="card glass">
+
+  
+  <form method="POST" class="search-box">
+    <input name="cities" placeholder="Enter cities" required>
+    <button>Compare</button>
+  </form>
+
+  
+  <div class="compare-container">
+    {% for city in weather_data %}
+    <div class="compare-card">
+      <h3>{{ city.name }}</h3>
+      <h1>{{ city.main.temp }}°C</h1>
+      <p>{{ city.weather[0].description }}</p>
+      <p>💧 {{ city.main.humidity }}%</p>
+      <p>🌬 {{ city.wind.speed }} m/s</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+</body>
+</html>

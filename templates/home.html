@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* 🌈 BACKGROUND */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+
+  background: linear-gradient(-45deg, #2193b0, #6dd5ed, #00c6ff, #0072ff);
+  background-size: 400% 400%;
+  animation: skyMove 12s ease infinite;
+}
+
+/* ANIMATION */
+@keyframes skyMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: 500;
+}
+
+/* MAIN CARD */
+.card {
+  width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+}
+
+/* SEARCH */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  color: white;
+  cursor: pointer;
+}
+
+/* WEATHER */
+.weather-box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>🌦 Weather App</h2>
+<div>
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+</div>
+</div>
+
+<div class="card">
+<h2>🌍 Check Weather Instantly</h2>
+
+<form method="POST">
+<input name="city" placeholder="Enter city">
+<button>Search</button>
+</form>
+
+{% if weather %}
+<div class="weather-box">
+  <h3>📍 {{ weather.name }}</h3>
+  <h1>{{ weather.main.temp }}°C</h1>
+  <p>{{ weather.weather[0].description }}</p>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

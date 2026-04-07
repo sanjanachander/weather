@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+
+body.login-bg {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.card {
+  width: 350px;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+
+  animation: fadeIn 1s ease;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+
+  border: none;
+  border-radius: 12px;
+  outline: none;
+
+  background: rgba(255,255,255,0.7);
+  font-size: 14px;
+}
+
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(to right, #667eea, #764ba2);
+  color: white;
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+
+.link-btn {
+  display: inline-block;
+  margin-top: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body class="login-bg">
+
+<div class="card">
+<h2>🌤 Welcome Back</h2>
+
+<form method="POST">
+<input type="email" name="email" placeholder="📧 Email" required>
+<input type="password" name="password" placeholder="🔒 Password" required>
+<button>Login</button>
+</form>
+
+<p>New user?</p>
+<a href="/register" class="link-btn">Create Account</a>
+
+</div>
+
+</body>
+</html>

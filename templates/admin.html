@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="/static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="night">
+
+
+<div class="navbar glass">
+  <h2>👑 Admin Dashboard</h2>
+  <a href="/logout" class="logout">Logout</a>
+</div>
+
+
+<div class="admin-container">
+
+  
+  <div class="card glass">
+    <h3 class="section-title">👥 All Users</h3>
+
+    <table class="admin-table">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+
+      {% for u in users %}
+      <tr>
+        <td>{{ u[0] }}</td>
+        <td>{{ u[1] }}</td>
+        <td>{{ u[2] }}</td>
+        <td>
+          <a href="/delete_user/{{ u[0] }}" class="delete-btn">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+ 
+  <div class="card glass">
+    <h3 class="section-title">🔥 Most Searched Cities</h3>
+
+    <div class="city-grid">
+      {% for c in cities %}
+      <div class="city-card">
+        <h4>{{ c[0] }}</h4>
+        <p>{{ c[1] }} searches</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
